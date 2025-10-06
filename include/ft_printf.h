@@ -16,15 +16,18 @@
 # include <stdarg.h>
 # include <stdint.h>
 
-// Parameters functions for %[cspdiuxX%]
-int	ft_print_unsigned(unsigned int n);
-int	ft_print_nbr(int n);
-int	ft_print_percent(void);
-int	ft_print_str(char *str);
-int	ft_print_ptr(void *ptr);
-int	ft_print_hex(unsigned int n, const char format);
+typedef struct s_flags
+{
+	bool	left_align;
+	bool	zero_padding;
+	bool	space;
+	bool	plus_sign;
+	bool	alternate_form;
+	bool	precision;
+	int		width;
+	int		precision_value;
+}			t_flags;
 
-// Main ft_printf function
-int	ft_printf(const char *str, ...);
+int			ft_printf(const char *str, ...);
 
 #endif
